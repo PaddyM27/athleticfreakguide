@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Athletic Freak Guide — Free Download | Meade Performance</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:    #080808;
+  --offwhite: #F5F2EC;
+  --grey:     #111110;
+  --mid:      #1A1A18;
+  --rule:     #2A2A28;
+  --dim:      #9A9A94;
+  --dim2:     #6A6A66;
+}
+
+html, body {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: var(--black);
+  background-image: url('2.png');
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* grain texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+.overlay {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px 56px;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 0%, rgba(8,8,8,0.0) 0%, rgba(8,8,8,0.1) 100%),
+    linear-gradient(to bottom, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0.80) 50%, rgba(8,8,8,0.94) 100%);
+}
+
+/* ── NAV ── */
+.nav {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeIn 400ms ease 0ms forwards;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.nav-brand-main {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--offwhite);
+}
+
+.nav-brand-sep {
+  width: 1px;
+  height: 10px;
+  background: var(--dim2);
+  display: inline-block;
+  align-self: center;
+  opacity: 0.5;
+}
+
+.nav-brand-sub {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.nav-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim2);
+  border: 0.5px solid var(--rule);
+  padding: 5px 10px;
+  border-radius: 1px;
+}
+
+/* ── CARD ── */
+.card {
+  width: 100%;
+  max-width: 620px;
+  background: rgba(8, 8, 8, 0.72);
+  border: 0.5px solid rgba(245, 242, 236, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 48px 48px 44px;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 0.5px rgba(0,0,0,0.8),
+    0 32px 64px -16px rgba(0,0,0,0.7),
+    0 4px 12px -4px rgba(0,0,0,0.5);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 80ms forwards;
+}
+
+/* ── HEADER ── */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.eyebrow-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--dim2);
+  flex-shrink: 0;
+}
+
+.eyebrow-text {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ── GUIDE BADGE ── */
+.guide-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245, 242, 236, 0.06);
+  border: 0.5px solid rgba(245, 242, 236, 0.12);
+  border-radius: 2px;
+  padding: 6px 12px 6px 10px;
+  margin-bottom: 28px;
+}
+
+.guide-badge-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.guide-badge-text {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  opacity: 0.7;
+}
+
+/* ── HEADLINE ── */
+.headline {
+  font-size: clamp(28px, 5.5vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  line-height: 1.0;
+  margin-bottom: 6px;
+}
+
+.headline em {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(18px, 3.5vw, 26px);
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--dim);
+  line-height: 1.3;
+  margin-top: 8px;
+}
+
+.rule {
+  height: 0.5px;
+  background: var(--rule);
+  margin: 24px 0;
+}
+
+/* ── BULLETS ── */
+.bullets {
+  list-style: none;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.bullet-item:first-child {
+  border-top: 0.5px solid var(--rule);
+}
+
+.bullet-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.bullet-icon svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--dim);
+  stroke-width: 2;
+}
+
+.bullet-text {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  line-height: 1.4;
+}
+
+.bullet-sub {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+/* ── FORM ── */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-input {
+  width: 100%;
+  background: rgba(26, 26, 24, 0.8);
+  border: 0.5px solid var(--rule);
+  color: var(--offwhite);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  padding: 15px 18px;
+  outline: none;
+  border-radius: 2px;
+  transition: border-color 200ms ease, background 200ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-input::placeholder { color: var(--dim2); }
+
+.form-input:focus {
+  border-color: var(--dim);
+  background: rgba(31, 31, 29, 0.9);
+}
+
+.form-input:hover:not(:focus) { border-color: #3a3a38; }
+
+@media (max-width: 580px) {
+  .form-input { font-size: 16px; }
+}
+
+.submit-btn {
+  width: 100%;
+  background: var(--offwhite);
+  color: var(--black);
+  border: none;
+  border-radius: 2px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 18px 24px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition:
+    transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 150ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.submit-btn:hover {
+  background: #e8e5df;
+  transform: translateY(-1px);
+}
+
+.submit-btn:active { transform: translateY(1px); }
+
+.submit-btn:focus-visible {
+  outline: 2px solid var(--dim);
+  outline-offset: 3px;
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#form-error {
+  font-size: 12px;
+  color: #c0624a;
+  text-align: center;
+  display: none;
+  margin-top: 2px;
+}
+
+.fine-print {
+  font-size: 11px;
+  color: var(--dim2);
+  margin-top: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ── SUCCESS STATE ── */
+.success-state {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  text-align: center;
+}
+
+.success-state.visible {
+  display: block;
+  animation: fadeUpIn 450ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes fadeUpIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.success-icon {
+  width: 52px;
+  height: 52px;
+  border: 0.5px solid rgba(245,242,236,0.14);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+}
+
+.success-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--offwhite);
+  opacity: 0.65;
+}
+
+.success-headline {
+  font-size: clamp(36px, 6vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  line-height: 1;
+  margin-bottom: 0;
+}
+
+.success-subtext {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--dim);
+  line-height: 1.65;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--offwhite);
+  border: 0.5px solid rgba(245,242,236,0.2);
+  border-radius: 2px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 15px 28px;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 32px;
+  transition:
+    transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.download-btn:hover {
+  border-color: rgba(245,242,236,0.4);
+  background: rgba(245,242,236,0.04);
+  transform: translateY(-1px);
+}
+
+.download-btn:active { transform: translateY(1px); }
+
+.download-btn svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--offwhite);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ── MOBILE ── */
+@media (max-width: 540px) {
+  .overlay {
+    padding: 24px 16px 48px;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.93) 0%, rgba(8,8,8,0.87) 100%);
+    justify-content: flex-start;
+    padding-top: 28px;
+  }
+
+  .nav { max-width: 100%; margin-bottom: 20px; }
+
+  .card {
+    padding: 32px 24px 36px;
+  }
+
+  .headline { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="overlay">
+
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="nav-brand-main">Meade</span>
+      <span class="nav-brand-sep"></span>
+      <span class="nav-brand-sub">Performance</span>
+    </div>
+    <span class="nav-tag">Free Guide</span>
+  </nav>
+
+  <div class="card">
+
+    <!-- FORM STATE -->
+    <div id="form-state">
+
+      <div class="guide-badge">
+        <span class="guide-badge-icon">⚡</span>
+        <span class="guide-badge-text">Free Download</span>
+      </div>
+
+      <h1 class="headline">
+        Get Your Athletic
+        Freaks Guide Now
+        <em>The training principles that build the athlete everyone else is chasing on the pitch.</em>
+      </h1>
+
+      <div class="rule"></div>
+
+      <ul class="bullets">
+        <li class="bullet-item">
+          <span class="bullet-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="bullet-text">
+            The 3 Physical Qualities That Separate Elite Athletes
+            <em class="bullet-sub">Speed, power, and durability — and how to build all three without choosing between them.</em>
+          </span>
+        </li>
+        <li class="bullet-item">
+          <span class="bullet-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="bullet-text">
+            Why Hard Training Keeps Athletes Average
+            <em class="bullet-sub">The mistake almost every club player makes — and the simple shift that changes everything.</em>
+          </span>
+        </li>
+        <li class="bullet-item">
+          <span class="bullet-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="bullet-text">
+            How to Make the Gym Show Up on the Pitch
+            <em class="bullet-sub">The transfer problem — and the weekly structure that actually converts strength into explosiveness.</em>
+          </span>
+        </li>
+        <li class="bullet-item">
+          <span class="bullet-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="bullet-text">
+            The Weekly Structure of a Freak Athlete
+            <em class="bullet-sub">How to fit serious S&amp;C around club training, matches, and a life — and actually stick to it.</em>
+          </span>
+        </li>
+      </ul>
+
+      <form class="signup-form" id="guide-form" novalidate>
+        <input
+          class="form-input"
+          type="text"
+          id="mce-FNAME"
+          name="FNAME"
+          placeholder="First Name"
+          autocomplete="given-name"
+        >
+        <input
+          class="form-input"
+          type="email"
+          id="mce-EMAIL"
+          name="EMAIL"
+          placeholder="Email Address"
+          required
+          autocomplete="email"
+        >
+        <input type="hidden" name="tags" value="2171">
+        <input type="text" name="b_020c14cbcdd6f0f323ec3e923_3e0a8b521f" tabindex="-1" value="" style="position:absolute;left:-5000px;" aria-hidden="true">
+        <div id="form-error" style="font-size:12px;color:#c0624a;text-align:center;display:none;margin-top:2px;"></div>
+        <button type="submit" class="submit-btn" id="guide-submit">
+          Get the Guide Now
+        </button>
+      </form>
+
+      <p class="fine-print">Guide delivered instantly to your inbox. No spam. Unsubscribe anytime.</p>
+
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="success-state" id="success-state">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 class="headline success-headline">It's On Its Way</h2>
+      <div class="rule" style="max-width:200px;margin:24px auto;"></div>
+      <p class="success-subtext">Check your inbox — the Athletic Freak guide is headed your way now. Check your spam folder if you don't see it within a couple of minutes.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var form         = document.getElementById('guide-form');
+  var emailEl      = document.getElementById('mce-EMAIL');
+  var fnameEl      = document.getElementById('mce-FNAME');
+  var btn          = document.getElementById('guide-submit');
+  var errEl        = document.getElementById('form-error');
+  var formState    = document.getElementById('form-state');
+  var successState = document.getElementById('success-state');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var email = emailEl.value.trim();
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errEl.textContent = 'Please enter a valid email address.';
+      errEl.style.display = 'block';
+      emailEl.focus();
+      return;
+    }
+
+    errEl.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'Loading your guide…';
+
+    var params = new URLSearchParams({
+      EMAIL: email,
+      FNAME: fnameEl ? fnameEl.value.trim() : '',
+      tags:  '2171',
+      b_020c14cbcdd6f0f323ec3e923_3e0a8b521f: ''
+    });
+
+    var cbName = 'mc_cb_' + Date.now();
+    var url    = 'https://app.us22.list-manage.com/subscribe/post-json'
+               + '?u=020c14cbcdd6f0f323ec3e923'
+               + '&id=3e0a8b521f'
+               + '&f_id=005dc2e1f0'
+               + '&' + params.toString()
+               + '&c=' + cbName;
+
+    var redirected = false;
+    function redirectToGuide() {
+      if (redirected) return;
+      redirected = true;
+      window.location.href = './The Athletic Freaks Guide.pdf';
+    }
+
+    var timer = setTimeout(redirectToGuide, 3500);
+
+    window[cbName] = function (data) {
+      clearTimeout(timer);
+      if (data && data.result === 'error' && data.msg && data.msg.toLowerCase().indexOf('already subscribed') === -1) {
+        btn.disabled = false;
+        btn.textContent = 'Get the Guide Now';
+        errEl.textContent = 'Something went wrong. Please try again.';
+        errEl.style.display = 'block';
+        redirected = false;
+      } else {
+        redirectToGuide();
+      }
+      delete window[cbName];
+    };
+
+    var script = document.createElement('script');
+    script.src = url;
+    script.onerror = function () {
+      clearTimeout(timer);
+      redirectToGuide();
+    };
+    document.head.appendChild(script);
+  });
+})();
+</script>
+
+</body>
+</html>
